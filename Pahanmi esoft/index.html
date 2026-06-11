@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Pahanmi! 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Background Canvas for Confetti & Balloons -->
+    <canvas id="canvas-overlay"></canvas>
+
+    <!-- Phase 1: Welcome Gate -->
+    <section id="welcome-gate" class="active-stage">
+        <div class="glass-container welcome-card fade-in">
+            <div class="sparkles-container">
+                <span class="sparkle">✨</span>
+                <span class="sparkle">🌸</span>
+                <span class="sparkle">💖</span>
+            </div>
+            <h1 class="welcome-title">Mandila sent you a special surprise...</h1>
+            <p class="welcome-subtitle">Turn up your volume and tap below to reveal the magic</p>
+            <button id="btn-unlock" class="glow-button">
+                <span>Unlock the Magic</span>
+                <svg class="icon-sparkle" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 2l2.4 5.2 5.6 1-4 4.2 1 5.6-5-3.2-5 3.2 1-5.6-4-4.2 5.6-1z" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Phase 2: Gift Box Stage -->
+    <section id="gift-stage" class="inactive-stage">
+        <div class="gift-container">
+            <div class="gift-box-wrapper">
+                <div class="gift-box" id="clickable-gift">
+                    <div class="gift-lid"></div>
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-ribbon-h"></div>
+                    <div class="gift-bow"></div>
+                    <div class="gift-body"></div>
+                </div>
+            </div>
+            <div class="gift-instruction fade-in-delayed">
+                <h2>A special gift box for Pahanmi! 🎁</h2>
+                <p>Click the box to unwrap it</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phase 3: Main Birthday Dashboard -->
+    <section id="dashboard-stage" class="inactive-stage">
+        <!-- Floating Audio Control -->
+        <div id="audio-control" class="audio-panel glassmorphism">
+            <button id="btn-music" aria-label="Toggle music">
+                <svg id="music-on-icon" viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="currentColor"
+                        d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+                </svg>
+                <svg id="music-off-icon" class="hidden" viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="currentColor"
+                        d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73L19.73 21 21 19.73 4.27 3zM14 7h4V3h-6v5.18l2 2V7z" />
+                </svg>
+            </button>
+            <span class="music-label">Birthday Synth 🎵</span>
+        </div>
+
+        <div class="dashboard-container">
+            <!-- Hero Title -->
+            <header class="hero-header">
+                <h1 class="glow-text">Happy Birthday, Pahanmi! 🎉</h1>
+                <p class="hero-subtext">Wishing you a year filled with love, laughter, and endless dreams come true.</p>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Polaroid Photo Card -->
+                <div class="dashboard-card photo-card glassmorphism hover-tilt">
+                    <div class="polaroid-frame">
+                        <div class="polaroid-img-wrapper">
+                            <img src="pahanmi.png" alt="Pahanmi Birthday Portrait" id="photo-pahanmi">
+                            <div class="sparkle-overlay"></div>
+                        </div>
+                        <div class="polaroid-caption">
+                            <h3>Our Beautiful Pahanmi ✨</h3>
+                            <p class="birthday-date">June 11, 2026</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Birthday Cake Card -->
+                <div class="dashboard-card cake-card glassmorphism">
+                    <div class="card-header">
+                        <h2>Blow Out the Candles! 🎂</h2>
+                        <p>Click each candle flame to blow it out and make your secret wish.</p>
+                    </div>
+                    <div class="cake-container">
+                        <div class="cake">
+                            <div class="plate"></div>
+                            <div class="cake-layer cake-layer-bottom"></div>
+                            <div class="cake-layer cake-layer-top"></div>
+                            <div class="icing"></div>
+                            <div class="candles-wrapper">
+                                <!-- Candle 1 -->
+                                <div class="candle" data-id="1">
+                                    <div class="flame"></div>
+                                    <div class="wick"></div>
+                                    <div class="wax"></div>
+                                </div>
+                                <!-- Candle 2 -->
+                                <div class="candle" data-id="2">
+                                    <div class="flame"></div>
+                                    <div class="wick"></div>
+                                    <div class="wax"></div>
+                                </div>
+                                <!-- Candle 3 -->
+                                <div class="candle" data-id="3">
+                                    <div class="flame"></div>
+                                    <div class="wick"></div>
+                                    <div class="wax"></div>
+                                </div>
+                                <!-- Candle 4 -->
+                                <div class="candle" data-id="4">
+                                    <div class="flame"></div>
+                                    <div class="wick"></div>
+                                    <div class="wax"></div>
+                                </div>
+                                <!-- Candle 5 -->
+                                <div class="candle" data-id="5">
+                                    <div class="flame"></div>
+                                    <div class="wick"></div>
+                                    <div class="wax"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="cake-status" class="status-msg">
+                        <span id="candles-count">5</span> candles left to blow out!
+                    </div>
+                    <div id="cake-success" class="success-banner hidden">
+                        <h3>✨ Make a Wish! ✨</h3>
+                        <p>May all your wonderful dreams come true today and always!</p>
+                    </div>
+                </div>
+
+                <!-- Wishing Grid: Sweet Flip Cards -->
+                <div class="wishes-section">
+                    <div class="wishes-grid">
+                        <!-- Card 1 -->
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front glassmorphism">
+                                    <div class="card-icon">🌸</div>
+                                    <h3>A Special Wish</h3>
+                                    <p class="action-hint">Tap to flip</p>
+                                </div>
+                                <div class="flip-card-back glassmorphism">
+                                    <h3>True Happiness</h3>
+                                    <p>May your day be as bright as your smile, as warm as your heart, and as beautiful
+                                        as the roses in your hands! Happy Birthday, Pahanmi! 🌹</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front glassmorphism">
+                                    <div class="card-icon">✨</div>
+                                    <h3>Why You Are Amazing</h3>
+                                    <p class="action-hint">Tap to flip</p>
+                                </div>
+                                <div class="flip-card-back glassmorphism">
+                                    <h3>A Rare Gem 💎</h3>
+                                    <p>You bring so much energy and joy to everyone around you. Thank you for being such
+                                        an incredible, creative, and caring friend!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front glassmorphism">
+                                    <div class="card-icon">🍰</div>
+                                    <h3>Sweet Message</h3>
+                                    <p class="action-hint">Tap to flip</p>
+                                </div>
+                                <div class="flip-card-back glassmorphism">
+                                    <h3>Warmest Hugs 🤗</h3>
+                                    <p>May this year bring you closer to all your aspirations. Keep shining, dreaming,
+                                        and inspiring! Have a fabulous, unforgettable day!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front glassmorphism-accent">
+                                    <div class="card-icon">💖</div>
+                                    <h3>From Mandila</h3>
+                                    <p class="action-hint">Tap to reveal</p>
+                                </div>
+                                <div class="flip-card-back glassmorphism-accent-back">
+                                    <h3>Dear Pahanmi,</h3>
+                                    <p class="personal-letter">Happy Birthday! I am so lucky to have you as a friend.
+                                        Hope this little page brings a smile to your face. Let's celebrate your special
+                                        day in a big way! 🎉✨</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bubble Prompt -->
+            <div class="bubble-prompt">
+                <p>💡 <em>Tip: Look at the background! Tap floating bubbles to pop them and find secret words!</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Audio & Core Javascript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
